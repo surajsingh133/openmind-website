@@ -38,7 +38,7 @@ export function CampaignGallery() {
 	const slidesRef = useRef<Array<HTMLDivElement | null>>([]);
 	const [active, setActive] = useState(0);
 	const autoplayRef = useRef<number | null>(null);
-	const AUTOPLAY_MS = 3800;
+	const AUTOPLAY_MS = 3200; // slightly snappier autoplay
 
 	const scrollToIndex = useCallback(
 		(index: number, smooth = true) => {
@@ -100,13 +100,13 @@ export function CampaignGallery() {
 		return () => container.removeEventListener("scroll", onScroll);
 	}, [scrollToIndex, active]);
 
-	const onMouseEnter = () => {
+	const pauseAutoplay = () => {
 		if (autoplayRef.current) {
 			window.clearInterval(autoplayRef.current);
 			autoplayRef.current = null;
 		}
 	};
-	const onMouseLeave = () => {
+	const resumeAutoplay = () => {
 		if (!autoplayRef.current) autoplayRef.current = window.setInterval(advance, AUTOPLAY_MS);
 	};
 
@@ -147,10 +147,14 @@ export function CampaignGallery() {
 					{/* Slider viewport */}
 					<div
 						ref={containerRef}
-						onMouseEnter={onMouseEnter}
-						onMouseLeave={onMouseLeave}
-						className="no-scrollbar relative overflow-x-auto scroll-smooth px-6 md:px-12"
-						style={{ scrollSnapType: "x mandatory" as const }}
+						onMouseEnter={pauseAutoplay}
+						onMouseLeave={resumeAutoplay}
+						onTouchStart={pauseAutoplay}
+						onTouchEnd={resumeAutoplay}
+						onPointerDown={pauseAutoplay}
+						onPointerUp={resumeAutoplay}
+						className="no-scrollbar relative overflow-x-auto scroll-smooth px-6 md:px-12 touch-auto"
+						style={{ scrollSnapType: "x mandatory" as const, WebkitOverflowScrolling: "touch" }}
 					>
 						<div className="flex gap-6 md:gap-8">
 							{placeholders.map((p, idx) => (
@@ -173,11 +177,6 @@ export function CampaignGallery() {
 											sizes="(min-width:1024px) 980px, (min-width:768px) 70vw, 90vw"
 											className="object-cover"
 										/>
-									</div>
-
-									<div className="p-4">
-										<h3 className="text-lg md:text-xl font-semibold text-navy">{p.title}</h3>
-										<p className="mt-1 text-sm md:text-base text-foreground-muted">{p.description}</p>
 									</div>
 								</div>
 							))}
