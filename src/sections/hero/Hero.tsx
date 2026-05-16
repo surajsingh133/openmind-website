@@ -1,8 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { heroStats } from "@/data/hero";
+import { heroContent, heroStats } from "@/data/hero";
+import { heroItem, heroStagger } from "@/lib/motion";
 import { HeroBackground } from "./HeroBackground";
+import { HeroCTA } from "./HeroCTA";
 import { HeroDashboard } from "./HeroDashboard";
 import { HeroStatCard } from "./HeroStatCard";
 
@@ -19,13 +21,61 @@ export function Hero() {
       <HeroBackground />
 
       <div className="container-site relative z-10">
-        {/* Centered visual hero only — no branding text in this section */}
-        <div className="mx-auto flex w-full max-w-3xl items-center justify-center">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-20">
+          <motion.div
+            className="flex max-w-2xl flex-col items-start text-left"
+            variants={heroStagger}
+            initial="hidden"
+            animate="visible"
+          >
+            <motion.p
+              variants={heroItem}
+              className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-500/18 bg-white/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent-strong backdrop-blur-sm sm:mb-6 sm:text-sm"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+              {heroContent.eyebrow}
+            </motion.p>
+
+            <motion.h1
+              variants={heroItem}
+              className="text-[2.25rem] font-semibold leading-[1.06] tracking-tight text-navy sm:text-5xl md:text-6xl lg:text-[3.75rem] lg:leading-[1.02]"
+            >
+              {heroContent.headline}{" "}
+              <span className="text-gradient-hero">{heroContent.headlineAccent}</span>
+            </motion.h1>
+
+            <motion.p
+              variants={heroItem}
+              className="mt-6 max-w-xl text-base leading-relaxed text-foreground-muted sm:mt-8 sm:text-lg sm:leading-8"
+            >
+              {heroContent.description}
+            </motion.p>
+
+            <motion.div variants={heroItem}>
+              <HeroCTA
+                className="mt-8 sm:mt-10"
+                primaryHref="/inquiry"
+                secondaryHref="/careers"
+                primaryLabel={heroContent.primaryCta}
+                secondaryLabel={heroContent.secondaryCta}
+              />
+            </motion.div>
+
+            <motion.div
+              variants={heroItem}
+              className="mt-12 grid grid-cols-2 gap-3 sm:mt-14 sm:gap-4 lg:hidden"
+            >
+              {heroStats.map((stat, i) => (
+                <HeroStatCard key={stat.label} stat={stat} delay={0.6 + i * 0.08} />
+              ))}
+            </motion.div>
+          </motion.div>
+
           <motion.div
             initial={{ opacity: 0, y: 32 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="relative w-full max-w-lg lg:max-w-none lg:min-h-[580px] lg:pt-4 xl:min-h-[620px]"
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="relative mx-auto w-full max-w-lg lg:max-w-none lg:min-h-[580px] lg:pt-4 xl:min-h-[620px]"
           >
             <HeroDashboard />
 
@@ -41,17 +91,10 @@ export function Hero() {
                   className="pointer-events-auto absolute w-40 xl:w-44"
                   style={desktopStatPositions[i]}
                 >
-                  <HeroStatCard stat={stat} delay={0.5 + i * 0.08} />
+                  <HeroStatCard stat={stat} delay={0.7 + i * 0.1} />
                 </motion.div>
               ))}
             </motion.div>
-
-            {/* Mobile stat grid below the visual for small screens */}
-            <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 lg:hidden">
-              {heroStats.map((stat) => (
-                <HeroStatCard key={stat.label} stat={stat} delay={0.2} />
-              ))}
-            </div>
           </motion.div>
         </div>
       </div>

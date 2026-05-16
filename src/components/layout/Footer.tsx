@@ -158,9 +158,10 @@ export function Footer() {
           <p className="text-center text-xs text-foreground-subtle sm:text-left">
             {footerContent.copyright}
           </p>
-          <p className="text-center text-xs text-foreground-muted">
-            {siteConfig.name}
-          </p>
+          <div className="text-center text-xs text-foreground-muted">
+            <div>{siteConfig.name}</div>
+            <div className="mt-1">CIN: U70200UW2026PTC251025</div>
+          </div>
         </motion.div>
       </motion.div>
     </footer>

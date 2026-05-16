@@ -9,20 +9,19 @@ export function StickyBrandBar() {
 
   return (
     <header className="site-brand-bar sticky top-0 z-50 w-full shrink-0 border-b border-slate-200/90 bg-white/95 shadow-[0_1px_0_rgba(11,31,58,0.04)] backdrop-blur-sm">
-      <div className="container-site flex h-full min-h-14 items-center py-2 sm:min-h-15 sm:py-0">
+      <div className="container-site flex h-full min-h-12 items-center py-2 sm:min-h-14 sm:py-0">
         <Link
           href="/"
-          className="group flex min-w-0 items-center gap-3 sm:gap-4"
+          className="group flex min-w-0 items-center gap-2 sm:gap-4"
           aria-label={`${siteConfig.shortName} home`}
         >
-          {/* Logo image */}
+          {/* Logo image (compact) */}
           <img
-            src="/file.svg"
+            src="/images/logos/openmind-logo.png"
             alt="Open Mind logo"
-            className="h-8 w-auto sm:h-9"
+            className="h-8 w-auto object-contain sm:h-9"
             aria-hidden={false}
           />
-
           {/* Optional subtle accent (thin cyan bar) - visible on sm+ */}
           <span
             className="brand-accent-bar hidden sm:inline-block h-9 w-0.75 shrink-0 rounded-full bg-accent-strong/90"

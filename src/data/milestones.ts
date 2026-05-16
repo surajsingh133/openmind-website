@@ -23,13 +23,13 @@ export const milestoneStats: MilestoneStat[] = [
   },
   {
     label: "Assemblies Covered",
-    value: 740,
+    value: 370,
     suffix: "+",
     icon: Vote,
   },
   {
-    label: "States Presence",
-    value: 12,
+    label: "States Worked In",
+    value: 11,
     suffix: "+",
     icon: Landmark,
   },

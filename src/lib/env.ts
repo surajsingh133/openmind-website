@@ -9,9 +9,10 @@ export type MailEnv = {
 export function getMailEnv(): MailEnv | null {
   const emailUser = process.env.EMAIL_USER?.trim();
   const emailPass = process.env.EMAIL_PASS?.trim();
-  const hrEmail = process.env.HR_EMAIL?.trim();
+  // default HR email to hr@openmindltd.in if not provided
+  const hrEmail = process.env.HR_EMAIL?.trim() || "hr@openmindltd.in";
 
-  if (!emailUser || !emailPass || !hrEmail) {
+  if (!emailUser || !emailPass) {
     return null;
   }
 
